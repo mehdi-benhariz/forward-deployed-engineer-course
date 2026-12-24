@@ -1,0 +1,13 @@
+diff --git a/assistant/orders.py b/assistant/orders.py
+index 5efc358..ef2b2c7 100644
+--- a/assistant/orders.py
++++ b/assistant/orders.py
+@@ -2,7 +2,7 @@ from assistant.config import TODAY
+ from assistant.db import connect
+ 
+ # Only what an agent needs to answer. No name, email or price leaves the database.
+-FIND = """SELECT order_id, item, status, order_date, delivered_on,
++FIND = """SELECT order_id, customer, item, status, order_date, delivered_on,
+                  %s::date - delivered_on AS days_since_delivery
+           FROM orders WHERE order_id = %s"""
+ 
