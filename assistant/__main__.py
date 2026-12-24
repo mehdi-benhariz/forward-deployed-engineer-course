@@ -5,4 +5,6 @@ from assistant.app import answer
 
 if len(sys.argv) != 2:
     sys.exit('Usage: python -m assistant "your question"')
-print(answer(sys.argv[1]))
+result = answer(sys.argv[1])
+print(result["answer"])
+print("\ncitations:", result["check"])

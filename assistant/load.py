@@ -1,5 +1,6 @@
 """Load the export into Postgres:  python -m assistant.load"""
 import csv
+import re
 from pathlib import Path
 
 from assistant.clean import clean_order
@@ -32,19 +33,32 @@ def read_orders(path="data/orders.csv"):
     return orders, issues, read, repeats
 
 
+def read_policies(folder="data/policies"):
+    """Cut each policy into its sections. A section is small enough to read and big enough to mean something."""
+    for path in sorted(Path(folder).glob("*.md")):
+        text = path.read_text()
+        title = re.search(r"^# (.+)", text).group(1)
+        current = "\nStatus: current" in text
+        for heading, slug, body in re.findall(r"^## (.+?) \{#(.+?)\}\n\n(.+?)\n*(?=^## |\Z)", text, re.M | re.S):
+            yield f"{path.stem}#{slug}", title, heading, body.strip(), current
+
+
 def main():
     orders, issues, read, repeats = read_orders()
+    passages = list(read_policies())
     with connect() as db:                                      # one transaction: all of it, or none
         db.execute(Path("schema.sql").read_text())
-        db.execute("TRUNCATE orders, data_issues")
+        db.execute("TRUNCATE orders, data_issues, passages")
         with db.cursor() as cur:
             cur.executemany(INSERT, list(orders.values()))
             cur.executemany("INSERT INTO data_issues VALUES (%s, %s, %s)", issues)
+            cur.executemany("INSERT INTO passages VALUES (%s, %s, %s, %s, %s)", passages)
         stored = db.execute("SELECT count(*) AS n FROM orders").fetchone()["n"]
         assert stored == read - repeats - sum("missing" not in i[2] for i in issues), "rows went missing"
     print(f"rows read          {read}")
     print(f"exact copies       {repeats}")
     print(f"orders stored      {stored}")
+    print(f"policy passages    {len(passages)} ({sum(not p[4] for p in passages)} out of date)")
     print(f"needs a person     {len(issues)}")
     for source, ref, problem in issues:
         print(f"  {source} order {ref}: {problem}")

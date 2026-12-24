@@ -16,3 +16,13 @@ CREATE TABLE IF NOT EXISTS data_issues (
     row_ref text NOT NULL,
     problem text NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS passages (
+    source_id text PRIMARY KEY,          -- what the assistant cites, such as refund-policy#return-window
+    policy    text NOT NULL,
+    heading   text NOT NULL,
+    body      text NOT NULL,
+    current   boolean NOT NULL,
+    search    tsvector GENERATED ALWAYS AS (to_tsvector('english', policy || ' ' || heading || ' ' || body)) STORED
+);
+CREATE INDEX IF NOT EXISTS passages_search ON passages USING gin (search);
