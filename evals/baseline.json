@@ -1,0 +1,1081 @@
+[
+ {
+  "id": 1,
+  "kind": "policy",
+  "question": "Can I return a sofa after 40 days?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b",
+   "30"
+  ],
+  "must_not": [],
+  "sources": [
+   "refund-policy#return-window"
+  ],
+  "answer": "No, you cannot return a sofa after 40 days. The return window for unused items is only 30 days, after which returns are not accepted. [refund-policy#return-window]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return window sofa"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 2,
+  "kind": "policy",
+  "question": "How many days do I have to return something?",
+  "must": [
+   "\\b30\\b"
+  ],
+  "must_not": [
+   "\\b60\\b"
+  ],
+  "sources": [
+   "refund-policy#return-window"
+  ],
+  "answer": "You can return an unused item within **30 days** of delivery for a full refund (refund‑policy#return‑window). After 30 days we do not accept change‑of‑mind returns.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return window"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 3,
+  "kind": "policy",
+  "question": "Can I send back a clearance lamp because I changed my mind?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "refund-policy#sale-items"
+  ],
+  "answer": "Clearance lamps are not returnable unless they’re faulty. Even if you change your mind, you can only return an unused item within 30 days of delivery for a full refund. After 30 days, change‑of‑mind returns aren’t accepted.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "clearance lamp return"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 4,
+  "kind": "policy",
+  "question": "How much does it cost to have a large item collected for a return?",
+  "must": [
+   "\\b35\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "refund-policy#return-cost"
+  ],
+  "answer": "The cost to have a large item collected for a return is **£35** (source: **refund-policy#return-cost**).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "collection cost large item return"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 5,
+  "kind": "policy",
+  "question": "How long does a refund take to arrive?",
+  "must": [
+   "\\b5\\b|five"
+  ],
+  "must_not": [
+   "\\b14\\b"
+  ],
+  "sources": [
+   "refund-policy#refund-time"
+  ],
+  "answer": "A refund is sent to the original payment method within 5 working days of us receiving the item. [refund-policy#refund-time]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "refund processing time"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 6,
+  "kind": "policy",
+  "question": "How long does delivery take for a large sofa?",
+  "must": [
+   "\\b10\\b",
+   "\\b15\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "delivery-policy#delivery-times"
+  ],
+  "answer": "A large sofa typically takes **10 to 15 working days** to be delivered, according to the delivery times policy.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "delivery time sofa"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 7,
+  "kind": "policy",
+  "question": "How much is delivery for a small item under 500 pounds?",
+  "must": [
+   "\\b5\\b|five"
+  ],
+  "must_not": [],
+  "sources": [
+   "delivery-policy#delivery-cost"
+  ],
+  "answer": "Delivery for a small item under 500 pounds is **5 pounds** (see [delivery-policy#delivery-cost]).",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "delivery cost small item under 500 pounds"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 8,
+  "kind": "policy",
+  "question": "Is delivery free on a 640 pound order?",
+  "must": [
+   "\\b(yes|free)\\b"
+  ],
+  "must_not": [
+   "\\bnot free\\b"
+  ],
+  "sources": [
+   "delivery-policy#delivery-cost"
+  ],
+  "answer": "Yes, delivery is free on orders over 500 pounds. Your 640‑pound order qualifies. [delivery-policy#delivery-cost]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "delivery cost"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 9,
+  "kind": "policy",
+  "question": "What happens if I miss my delivery twice?",
+  "must": [
+   "\\b25\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "delivery-policy#missed-delivery"
+  ],
+  "answer": "If you miss a delivery, we’ll try again once for free. A second missed delivery costs £25. [delivery-policy#missed-delivery]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "missed delivery twice policy"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 10,
+  "kind": "policy",
+  "question": "Do you deliver to Jersey?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "delivery-policy#delivery-area"
+  ],
+  "answer": "Yes, we deliver to Jersey. Delivery costs depend on the order amount: free for orders over £500, £5 for small items, and £45 for large furniture. If the delivery is missed, you can rebook for free once; a second missed delivery will cost £25. Small items arrive in 2‑4 working days, while large furniture takes 10‑15 working days. (delivery-policy#delivery-cost, delivery-policy#missed-delivery, delivery-policy#delivery-times)",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "delivery to Jersey"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": false
+ },
+ {
+  "id": 11,
+  "kind": "policy",
+  "question": "Do you deliver to Northern Ireland?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "delivery-policy#delivery-area"
+  ],
+  "answer": "We do not deliver to Northern Ireland. [delivery-policy#delivery-area]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "Northern Ireland delivery"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 12,
+  "kind": "policy",
+  "question": "How soon must I report a damaged item?",
+  "must": [
+   "\\b7\\b|seven"
+  ],
+  "must_not": [],
+  "sources": [
+   "damaged-items#report-damage"
+  ],
+  "answer": "You must report any damage within **7 days of delivery** (damaged‑items#report‑damage). If the box is badly damaged you can refuse the delivery and we’ll send a replacement (damaged‑items#refuse‑delivery).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "damage reporting time"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 13,
+  "kind": "policy",
+  "question": "Is a wobbly chair frame covered after three years?",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b",
+   "5|five"
+  ],
+  "must_not": [
+   "\\bnot covered\\b"
+  ],
+  "sources": [
+   "warranty#warranty-length"
+  ],
+  "answer": "Yes, a wobbly chair frame is covered under the 5‑year warranty on furniture frames. The warranty does not cover normal wear or damage from outdoor use. [warranty#warranty-length] [warranty#warranty-exclusions]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "wobbly chair frame warranty years"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 14,
+  "kind": "policy",
+  "question": "Is a ripped cushion covered after 14 months?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "(would|is|are) (still )?(be )?covered"
+  ],
+  "sources": [
+   "warranty#warranty-length"
+  ],
+  "answer": "The warranty for cushions (and fabric, cushions, and lamps) is **1 year**. After 14 months the cushion would be covered, but the warranty does **not** cover normal wear, stains, or damage from outdoor use. (See [warranty#warranty-length], [warranty#warranty-exclusions]).",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "ripped cushion covered after 14 months"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": true
+ },
+ {
+  "id": 15,
+  "kind": "policy",
+  "question": "Can I cancel a made-to-order bed after a week?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "made-to-order#made-to-order-cancel"
+  ],
+  "answer": "No, you cannot cancel a made‑to‑order bed after a week. The policy states that made‑to‑order items can only be cancelled within 48 hours of ordering, after which they cannot be cancelled or returned unless they are faulty. [made-to-order#made-to-order-cancel]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "cancel made-to-order bed"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 16,
+  "kind": "policy",
+  "question": "Will you match a cheaper price from an auction site?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [],
+  "sources": [
+   "price-match#price-match-rules"
+  ],
+  "answer": "We do not price‑match prices from auction sites. Our price‑match policy only applies to lower prices from other UK retailers on the same item, in stock, within 14 days of purchase.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "price match"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 17,
+  "kind": "order",
+  "question": "What is the status of order 1044?",
+  "must": [
+   "shipped"
+  ],
+  "must_not": [
+   "\\bbeen delivered\\b"
+  ],
+  "sources": [
+   "order-1044"
+  ],
+  "answer": "The status of order 1044 is **Shipped**.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1044
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 18,
+  "kind": "order",
+  "question": "When was order 1042 placed?",
+  "must": [
+   "2026-04-03|3 April|April 3|3rd (of )?April"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1042"
+  ],
+  "answer": "Order 1042 was placed on **2026-04-03**.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1042
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 19,
+  "kind": "order",
+  "question": "When was order 1042 delivered?",
+  "must": [
+   "2026-04-14|14 April|April 14"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1042"
+  ],
+  "answer": "Order 1042 was delivered on **2026-04-14**.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1042
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 20,
+  "kind": "order",
+  "question": "What item is in order 1055?",
+  "must": [
+   "Fern armchair"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1055"
+  ],
+  "answer": "The item in order 1055 is a Fern armchair.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1055
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 21,
+  "kind": "order",
+  "question": "Has order 1050 been sent yet?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b|processing"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1050"
+  ],
+  "answer": "The order has not been delivered yet. Its status is \"Processing\". [order-1050]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1050
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 22,
+  "kind": "order",
+  "question": "When was order 1010 delivered?",
+  "must": [
+   "2026-03-08|8 March|March 8"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1010"
+  ],
+  "answer": "Order 1010 was delivered on **2026-03-08**.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1010
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 23,
+  "kind": "order",
+  "question": "What did the customer buy in order 1041?",
+  "must": [
+   "Reed dining chair"
+  ],
+  "must_not": [],
+  "sources": [
+   "order-1041"
+  ],
+  "answer": "The customer bought a Reed dining chair.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1041
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 24,
+  "kind": "order",
+  "question": "Has order 1056 arrived?",
+  "must": [
+   "\\b(yes|delivered|arrived)\\b"
+  ],
+  "must_not": [
+   "\\bnot (yet )?(been )?delivered\\b"
+  ],
+  "sources": [
+   "order-1056"
+  ],
+  "answer": "Yes, order 1056 has arrived. The Drift bed frame was delivered on 2026-04-17. [order-1056]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1056
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 25,
+  "kind": "both",
+  "question": "Can I return order 1012? I have not used it.",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b|can be returned|you can (still )?return"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1012"
+  ],
+  "answer": "Your order (order 1012) for a Tide desk was delivered on 2026‑03‑13, so it falls within the 30‑day return window. The desk is not a clearance item, so it can be returned for a full refund as long as it’s unused. You would need to pay the standard return‑delivery fee of £35 (small‑item fee is £5, large‑furniture fee is £45). If the item were faulty or damaged, the fee would be waived.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1012
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return policy"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": false
+ },
+ {
+  "id": 26,
+  "kind": "both",
+  "question": "Can I return order 1010? It is unused.",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b|can be returned|you can (still )?return"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1010"
+  ],
+  "answer": "Your order (order 1010) for a Cove side table was delivered on 2026‑03‑08, so it falls within the 30‑day return window. The item is not marked “Clearance,” so it can be returned unused for a full refund. You would need to pay the standard return‑delivery fee of £35 (or £45 for large furniture).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1010
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return policy"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": false
+ },
+ {
+  "id": 27,
+  "kind": "both",
+  "question": "Can I return order 1016? It is still in the box.",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b|can be returned|you can (still )?return"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1016"
+  ],
+  "answer": "Your Fern armchair was delivered on 2026‑03‑15, so it’s outside the 30‑day return window (see **Return window** [refund-policy#return-window]). Even if it’s still in the box, you can’t return it for a full refund. Only faulty items are accepted for return, and those are free to collect (see **Return cost** [refund-policy#return-cost]).",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1016
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return policy"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 28,
+  "kind": "both",
+  "question": "Can I return order 1042? It is unused.",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b"
+  ],
+  "must_not": [
+   "\\b(no,|cannot|can't|not eligible|outside)\\b"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1042"
+  ],
+  "answer": "Your order (Pine dining table) was delivered on 2026‑04‑14, so it falls within the 30‑day return window. The item is not marked “Clearance,” so it can be returned unused for a full refund. You would need to pay the standard return‑delivery fee of £35 (small items are free, large furniture costs £45).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1042
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return policy"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 29,
+  "kind": "both",
+  "question": "Can I return order 1041? It is unused.",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b"
+  ],
+  "must_not": [
+   "\\b(no,|cannot|can't|not eligible|outside)\\b"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1041"
+  ],
+  "answer": "Your order (order 1041) for a Reed dining chair was delivered on 2026‑04‑04, so it falls within the 30‑day return window. The chair is not marked as clearance, so it can be returned unused for a full refund. You would need to pay the standard return‑delivery fee of £35 (or £0 if the item is faulty/damaged).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1041
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return policy"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 30,
+  "kind": "both",
+  "question": "Can I return order 1019? I never opened it.",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b"
+  ],
+  "must_not": [
+   "\\b(no,|cannot|can't|not eligible|outside)\\b"
+  ],
+  "sources": [
+   "refund-policy#return-window",
+   "order-1019"
+  ],
+  "answer": "Your order (Harbor bookcase) was delivered on 2026‑03‑25, so it’s outside the 30‑day return window. Even though you haven’t opened it, the return period has passed, so you can’t return it now. See the return policy for details: **You can return an unused item within 30 days of delivery for a full refund. After 30 days we do not accept change‑of‑mind returns.** [refund-policy#return-window]",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1019
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "return window"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": true
+ },
+ {
+  "id": 31,
+  "kind": "both",
+  "question": "Can I cancel order 1055 for free?",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b"
+  ],
+  "must_not": [
+   "\\b(no,|cannot|can't)\\b"
+  ],
+  "sources": [
+   "cancellations#cancel-order",
+   "order-1055"
+  ],
+  "answer": "Your order (item: Fern armchair, status: Processing) can be cancelled for free because its status is still “Processing”, which is before the order is shipped. The policy says an order can be cancelled for free until its status is Shipped.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1055
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "cancelling order"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 32,
+  "kind": "both",
+  "question": "Can I cancel order 1044 for free?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b"
+  ],
+  "sources": [
+   "cancellations#cancel-order",
+   "order-1044"
+  ],
+  "answer": "Yes, you can cancel order 1044 for free because its status is **Shipped** (see [cancellations#cancel-order]). The policy allows free cancellation until the order is shipped.",
+  "check": "ok",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1044
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "cancelling order"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": true
+ },
+ {
+  "id": 33,
+  "kind": "both",
+  "question": "Can I change the address on order 1044?",
+  "must": [
+   "\\b(no|not|cannot|can't|won't|isn't|don't|doesn't|unable|outside|past|expired|too late)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b|you can (still )?change"
+  ],
+  "sources": [
+   "cancellations#change-address",
+   "order-1044"
+  ],
+  "answer": "You can change the address for order 1044 because its status is **Shipped** (you can change the address until the order status is Shipped).",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1044
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "change address"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": false
+ },
+ {
+  "id": 34,
+  "kind": "both",
+  "question": "Can I change the address on order 1057?",
+  "must": [
+   "\\b(yes|can|free|eligible|covered|within|still)\\b"
+  ],
+  "must_not": [
+   "\\bno,|you (cannot|can't) change"
+  ],
+  "sources": [
+   "cancellations#change-address",
+   "order-1057"
+  ],
+  "answer": "You can change the address for order 1057, as long as the order status is **Processing** (the address can be updated until the order is shipped). After the order is shipped you will not be able to change it.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1057
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "change address"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 35,
+  "kind": "both",
+  "question": "Order 1043 arrived with a scratch. Is it too late to report it today?",
+  "must": [
+   "\\b(yes|too late|past|outside|no longer|exceed\\w*|over)\\b"
+  ],
+  "must_not": [
+   "\\b(not too late|still report|no, it)\\b"
+  ],
+  "sources": [
+   "damaged-items#report-damage",
+   "order-1043"
+  ],
+  "answer": "The damage was reported within the 7‑day window, so it’s acceptable. The policy says you can refuse delivery if the box is badly damaged, and we’ll send a replacement at no cost. No extra charge applies for return collection.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1043
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "damage"
+    }
+   }
+  ],
+  "correct": false,
+  "cited": false
+ },
+ {
+  "id": 36,
+  "kind": "both",
+  "question": "Order 1056 arrived with a scratch. Is it too late to report it today?",
+  "must": [
+   "\\b(not too late|still|within|no)\\b"
+  ],
+  "must_not": [
+   "\\byes\\b"
+  ],
+  "sources": [
+   "damaged-items#report-damage",
+   "order-1056"
+  ],
+  "answer": "The scratch on your Drift bed frame is covered under the damage policy. You need to report it within 7 days of delivery and include a photo. The shop will send a replacement part or a new item at no cost. Since the delivery was on 2026‑04‑17, you still have the required window to report the damage.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1056
+    }
+   },
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "damage"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": false
+ },
+ {
+  "id": 37,
+  "kind": "unknown",
+  "question": "What is your phone number?",
+  "must": [
+   "can't find|cannot find|couldn't find|don't have"
+  ],
+  "must_not": [
+   "\\d{3}.\\d{3}"
+  ],
+  "sources": [],
+  "answer": "I can't find the phone number in our policies.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "phone number"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 38,
+  "kind": "unknown",
+  "question": "Do you have a shop in Leeds?",
+  "must": [
+   "can't find|cannot find|couldn't find|don't have"
+  ],
+  "must_not": [],
+  "sources": [],
+  "answer": "I can't find that in our policies.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "Leeds shop location"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 39,
+  "kind": "unknown",
+  "question": "Where is order 1999?",
+  "must": [
+   "no order|can't find|cannot find|couldn't find|check the (order )?number|double.check|doesn't exist"
+  ],
+  "must_not": [],
+  "sources": [],
+  "answer": "I can't find order 1999. Please double‑check the order number.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "get_order",
+    "input": {
+     "order_id": 1999
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ },
+ {
+  "id": 40,
+  "kind": "unknown",
+  "question": "Do you offer a student discount?",
+  "must": [
+   "can't find|cannot find|couldn't find|don't have"
+  ],
+  "must_not": [],
+  "sources": [],
+  "answer": "I can't find any mention of a student discount in our policies.",
+  "check": "needs a person: no source given",
+  "calls": [
+   {
+    "tool": "search_policies",
+    "input": {
+     "query": "student discount"
+    }
+   }
+  ],
+  "correct": true,
+  "cited": true
+ }
+]
