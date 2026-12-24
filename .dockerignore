@@ -1,0 +1,6 @@
+# Send only what the image needs. Above all: never .env and never .git
+*
+!requirements.txt
+!shop_server.py
+!assistant/
+**/__pycache__

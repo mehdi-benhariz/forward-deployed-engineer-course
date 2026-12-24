@@ -11,5 +11,21 @@ services:
       test: ["CMD", "pg_isready", "-U", "postgres", "-d", "shop"]
       interval: 2s
       retries: 15
+  app:
+    image: shop-assistant:${VERSION:-v1}
+    depends_on: {db: {condition: service_healthy}}
+    environment:                         # settings come in from outside; the image holds none
+      DATABASE_URL: postgresql://assistant_reader:reader-local-only@db:5432/shop
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${APP_MODEL_URL:-https://api.anthropic.com}
+      MODEL: ${MODEL:-claude-opus-5-6}
+      TODAY: ${TODAY:-2026-04-20}
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 2s
+      retries: 15
 volumes:
   db:

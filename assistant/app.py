@@ -5,9 +5,12 @@ import sys
 from mcp import Client, StdioServerParameters
 
 from assistant.config import TODAY
+from assistant.db import READER_URL
 from assistant.llm import next_step, text_of
 
-SERVER = StdioServerParameters(command=sys.executable, args=["shop_server.py"])
+# The server gets the settings it needs, by name. It never sees the model key.
+SERVER = StdioServerParameters(command=sys.executable, args=["shop_server.py"],
+                               env={"DATABASE_URL": READER_URL, "TODAY": str(TODAY)})
 MAX_TURNS = 6
 MAX_QUESTION = 2000                                       # characters
 ALLOWED_TOOLS = {"search_policies", "get_order"}          # anything else is refused, whatever the server offers
