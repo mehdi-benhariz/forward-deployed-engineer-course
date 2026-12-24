@@ -1,6 +1,8 @@
-"""Lesson 1: read the raw files exactly as the customer sent them."""
+"""Policies still come from files. Orders now come from the clean table."""
 import re
 from pathlib import Path
+
+from assistant.db import connect
 
 
 def all_policies() -> str:
@@ -8,8 +10,7 @@ def all_policies() -> str:
 
 
 def order_rows(question: str) -> str:
-    """Every line of the export that starts with an order number in the question."""
-    header, *rows = Path("data/orders.csv").read_text().splitlines()
-    wanted = re.findall(r"\b1\d{3}\b", question)
-    found = [row for row in rows if row.split(",")[0] in wanted]
-    return "\n".join([header, *found]) if found else "No order number in the question."
+    wanted = [int(n) for n in re.findall(r"\b1\d{3}\b", question)]
+    with connect() as db:
+        rows = db.execute("SELECT * FROM orders WHERE order_id = ANY(%s)", [wanted]).fetchall()
+    return "\n".join(str({k: str(v) for k, v in row.items()}) for row in rows) or "No order found."
