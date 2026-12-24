@@ -13,6 +13,7 @@ from assistant.db import connect
     "DELETE FROM orders",
     "SELECT email FROM orders",
     "SELECT * FROM data_issues",
+    "SELECT * FROM traces",
 ])
 def test_the_assistant_login_cannot(sql):
     with connect() as db, pytest.raises(psycopg.errors.InsufficientPrivilege):

@@ -48,7 +48,8 @@ def main(path="data/orders.csv"):
     passages = list(read_policies())
     with connect_as_admin() as db:                                      # one transaction: all of it, or none
         db.execute(Path("schema.sql").read_text())
-        db.execute("TRUNCATE orders, data_issues, passages")
+        for table in ("orders", "data_issues", "passages"):
+            db.execute(f"DELETE FROM {table}")          # not TRUNCATE: that makes every reader wait
         with db.cursor() as cur:
             cur.executemany(INSERT, list(orders.values()))
             cur.executemany("INSERT INTO data_issues VALUES (%s, %s, %s)", issues)

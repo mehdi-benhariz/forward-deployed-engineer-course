@@ -6,7 +6,7 @@ from assistant.db import connect_as_admin
 
 # Claude Opus 5.6 list price in dollars per million tokens, checked 24 December 2026.
 PRICE_IN, PRICE_OUT = 4.00, 20.00
-MAX_P95_MS, MAX_BAD_SHARE = 8000, 0.05
+MAX_P95_MS, MAX_BAD_SHARE = 5000, 0.05
 
 SUMMARY = """
 SELECT count(*) AS requests,
