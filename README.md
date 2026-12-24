@@ -38,7 +38,7 @@ Each branch holds the finished code for that lesson and builds on the one before
 |---|---|---|
 | 0. Why your AI demo will fail at work | `main` | The starter and the demo |
 | 1. Get a thin version running today | `lesson-01` | Command line, app, data and model joined up |
-| 2. Find the real problem | none | `docs/templates/scope.md` |
+| 2. Find the real problem | none | `docs/templates/scope.md`, with a finished one in `docs/examples/` |
 | 3. Tame messy data | `lesson-03` | Clean orders in Postgres |
 | 4. Answers with sources | `lesson-04` | Passage search and checked citations |
 | 5. Give the model tools with MCP | `lesson-05` | An MCP server with two read-only tools |
@@ -46,12 +46,14 @@ Each branch holds the finished code for that lesson and builds on the one before
 | 7. Survive the security review | `lesson-07` | Read-only access, limits and an attack test |
 | 8. Deploy it and roll it back | `lesson-08` | A container, a release script and a rollback |
 | 9. See what broke | `lesson-09` | Traces, a report and an alert |
-| 10. Hand it over and tell the story | none | `docs/templates/runbook.md`, `docs/templates/case-study.md` |
+| 10. Hand it over and tell the story | none | `docs/templates/runbook.md` and `docs/templates/case-study.md`, with finished ones in `docs/examples/` |
 
 ```bash
 git switch lesson-01                      # see the finished lesson
 git diff main lesson-01                   # see only what changed
 ```
+
+From Lesson 3 on, run `docker compose up -d --wait` once, and `python -m assistant.load` each time you switch branches. The tables change between lessons.
 
 ## Notes
 
