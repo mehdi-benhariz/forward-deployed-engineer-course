@@ -1,7 +1,7 @@
 from assistant.app import check_citations
 from assistant.load import read_policies
 
-SOURCES = [{"source_id": "refund-policy#return-window"}]
+SOURCES = {"refund-policy#return-window"}
 
 
 def test_real_source_passes():

@@ -1,14 +1,10 @@
-import re
-
 from assistant.db import connect
 
+# Only what an agent needs to answer. No name, email or price leaves the database.
+FIND = "SELECT order_id, item, status, order_date, delivered_on FROM orders WHERE order_id = %s"
 
-def orders_in(question: str) -> list[dict]:
-    """The orders mentioned in the question, as sources the assistant can cite."""
-    wanted = [int(n) for n in re.findall(r"\b1\d{3}\b", question)]
+
+def find_order(order_id: int) -> dict | None:
     with connect() as db:
-        rows = db.execute(
-            "SELECT order_id, item, status, order_date, delivered_on FROM orders WHERE order_id = ANY(%s)",
-            [wanted],
-        ).fetchall()
-    return [{"source_id": f"order-{r['order_id']}", "body": ", ".join(f"{k}: {v}" for k, v in r.items())} for r in rows]
+        order = db.execute(FIND, [order_id]).fetchone()
+    return order and {"source_id": f"order-{order_id}", **{k: str(v) for k, v in order.items()}}

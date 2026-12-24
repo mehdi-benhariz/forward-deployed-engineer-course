@@ -10,6 +10,6 @@ ORDER BY ts_rank(search, words) DESC
 LIMIT %s"""
 
 
-def search_policies(question: str, limit: int = 4) -> list[dict]:
+def find_passages(query: str, limit: int = 4) -> list[dict]:
     with connect() as db:
-        return db.execute(FIND, [question, limit]).fetchall()
+        return db.execute(FIND, [query, limit]).fetchall()
