@@ -1,4 +1,4 @@
-"""Lesson 5: the model asks for tools, and we decide what runs."""
+"""The model asks for tools, and we decide what runs."""
 import re
 import sys
 
@@ -9,6 +9,8 @@ from assistant.llm import next_step, text_of
 
 SERVER = StdioServerParameters(command=sys.executable, args=["shop_server.py"])
 MAX_TURNS = 6
+MAX_QUESTION = 2000                                       # characters
+ALLOWED_TOOLS = {"search_policies", "get_order"}          # anything else is refused, whatever the server offers
 
 SYSTEM = f"""You help support agents at Harbor & Pine, a furniture shop. Today is {TODAY}.
 Use the tools to look things up. If the question has an order number, call get_order.
@@ -29,10 +31,12 @@ def check_citations(text: str, shown: set[str]) -> str:
 
 
 async def answer(question: str) -> dict:
+    if len(question) > MAX_QUESTION:
+        raise ValueError(f"The question is longer than {MAX_QUESTION} characters")
     messages, calls, shown = [{"role": "user", "content": question}], [], set()
     async with Client(SERVER) as mcp:
         tools = [{"name": t.name, "description": t.description, "input_schema": t.input_schema}
-                 for t in (await mcp.list_tools()).tools]
+                 for t in (await mcp.list_tools()).tools if t.name in ALLOWED_TOOLS]
         for _ in range(MAX_TURNS):
             reply = await next_step(SYSTEM, messages, tools)
             wanted = [block for block in reply.content if block.type == "tool_use"]
@@ -41,6 +45,8 @@ async def answer(question: str) -> dict:
             messages.append({"role": "assistant", "content": reply.content})
             results = []
             for call in wanted:
+                if call.name not in ALLOWED_TOOLS:
+                    raise PermissionError(f"The model asked for {call.name}, which is not allowed")
                 result = await mcp.call_tool(call.name, call.input)
                 text = "\n".join(part.text for part in result.content if part.type == "text")
                 shown |= set(re.findall(r'"source_id": ?"([^"]+)"', text))

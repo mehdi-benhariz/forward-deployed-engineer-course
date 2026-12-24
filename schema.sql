@@ -26,3 +26,12 @@ CREATE TABLE IF NOT EXISTS passages (
     search    tsvector GENERATED ALWAYS AS (to_tsvector('english', policy || ' ' || heading || ' ' || body)) STORED
 );
 CREATE INDEX IF NOT EXISTS passages_search ON passages USING gin (search);
+
+-- The assistant logs in as this role. It can read these columns and nothing else.
+DO $$ BEGIN
+    CREATE ROLE assistant_reader LOGIN PASSWORD 'reader-local-only';
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM assistant_reader;
+GRANT SELECT (order_id, item, status, order_date, delivered_on) ON orders TO assistant_reader;
+GRANT SELECT ON passages TO assistant_reader;

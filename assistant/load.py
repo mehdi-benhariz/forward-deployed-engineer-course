@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from assistant.clean import clean_order
-from assistant.db import connect
+from assistant.db import connect_as_admin
 
 INSERT = """INSERT INTO orders VALUES (%(order_id)s, %(order_date)s, %(customer)s, %(email)s,
     %(item)s, %(quantity)s, %(total_gbp)s, %(status)s, %(delivered_on)s)"""
@@ -46,7 +46,7 @@ def read_policies(folder="data/policies"):
 def main():
     orders, issues, read, repeats = read_orders()
     passages = list(read_policies())
-    with connect() as db:                                      # one transaction: all of it, or none
+    with connect_as_admin() as db:                                      # one transaction: all of it, or none
         db.execute(Path("schema.sql").read_text())
         db.execute("TRUNCATE orders, data_issues, passages")
         with db.cursor() as cur:
