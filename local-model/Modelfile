@@ -1,0 +1,4 @@
+FROM granite4:3b
+PARAMETER temperature 0
+PARAMETER seed 7
+PARAMETER num_ctx 16384
