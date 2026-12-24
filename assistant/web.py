@@ -1,6 +1,4 @@
 """The assistant as a small web service:  uvicorn assistant.web:app"""
-import os
-
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -8,8 +6,7 @@ from starlette.routing import Route
 
 from assistant.app import answer
 from assistant.db import connect
-
-VERSION = os.environ.get("VERSION", "dev")
+from assistant.trace import VERSION
 
 
 def health(request: Request) -> JSONResponse:

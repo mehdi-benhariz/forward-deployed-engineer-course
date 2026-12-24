@@ -1,4 +1,5 @@
 """The model asks for tools, and we decide what runs."""
+import asyncio
 import re
 import sys
 
@@ -7,6 +8,7 @@ from mcp import Client, StdioServerParameters
 from assistant.config import TODAY
 from assistant.db import READER_URL
 from assistant.llm import next_step, text_of
+from assistant.trace import Trace
 
 # The server gets the settings it needs, by name. It never sees the model key.
 SERVER = StdioServerParameters(command=sys.executable, args=["shop_server.py"],
@@ -34,14 +36,32 @@ def check_citations(text: str, shown: set[str]) -> str:
 
 
 async def answer(question: str) -> dict:
+    """Answer one question, and leave a trace whether it works or not."""
     if len(question) > MAX_QUESTION:
         raise ValueError(f"The question is longer than {MAX_QUESTION} characters")
+    trace, outcome = Trace(), "error"
+    try:
+        result = await run(question, trace)
+        failed = any(step["failed"] for step in trace.steps)
+        outcome = "tool error" if failed else result["check"].split(":")[0]
+        return result
+    except Exception as error:
+        outcome = type(error).__name__
+        raise
+    finally:
+        await asyncio.to_thread(trace.save, outcome)
+
+
+async def run(question: str, trace: Trace) -> dict:
     messages, calls, shown = [{"role": "user", "content": question}], [], set()
     async with Client(SERVER) as mcp:
         tools = [{"name": t.name, "description": t.description, "input_schema": t.input_schema}
                  for t in (await mcp.list_tools()).tools if t.name in ALLOWED_TOOLS]
         for _ in range(MAX_TURNS):
-            reply = await next_step(SYSTEM, messages, tools)
+            with trace.step("model"):
+                reply = await next_step(SYSTEM, messages, tools)
+            trace.input_tokens += reply.usage.input_tokens
+            trace.output_tokens += reply.usage.output_tokens
             wanted = [block for block in reply.content if block.type == "tool_use"]
             if not wanted:
                 break
@@ -50,7 +70,9 @@ async def answer(question: str) -> dict:
             for call in wanted:
                 if call.name not in ALLOWED_TOOLS:
                     raise PermissionError(f"The model asked for {call.name}, which is not allowed")
-                result = await mcp.call_tool(call.name, call.input)
+                with trace.step(call.name) as step:
+                    result = await mcp.call_tool(call.name, call.input)
+                    step["tool_error"] = bool(result.is_error)
                 text = "\n".join(part.text for part in result.content if part.type == "text")
                 shown |= set(re.findall(r'"source_id": ?"([^"]+)"', text))
                 calls.append({"tool": call.name, "input": call.input})

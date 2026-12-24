@@ -43,8 +43,8 @@ def read_policies(folder="data/policies"):
             yield f"{path.stem}#{slug}", title, heading, body.strip(), current
 
 
-def main():
-    orders, issues, read, repeats = read_orders()
+def main(path="data/orders.csv"):
+    orders, issues, read, repeats = read_orders(path)
     passages = list(read_policies())
     with connect_as_admin() as db:                                      # one transaction: all of it, or none
         db.execute(Path("schema.sql").read_text())

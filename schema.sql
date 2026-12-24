@@ -27,6 +27,18 @@ CREATE TABLE IF NOT EXISTS passages (
 );
 CREATE INDEX IF NOT EXISTS passages_search ON passages USING gin (search);
 
+-- One row per question. Numbers and tool names only: never the question or the answer.
+CREATE TABLE IF NOT EXISTS traces (
+    id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    at            timestamptz NOT NULL DEFAULT now(),
+    version       text NOT NULL,
+    outcome       text NOT NULL,          -- ok, needs a person, or the error's name
+    total_ms      integer NOT NULL,
+    input_tokens  integer NOT NULL,
+    output_tokens integer NOT NULL,
+    steps         jsonb NOT NULL          -- [{"step": "model", "ms": 812, "failed": false}, ...]
+);
+
 -- The assistant logs in as this role. It can read these columns and nothing else.
 DO $$ BEGIN
     CREATE ROLE assistant_reader LOGIN PASSWORD 'reader-local-only';
@@ -35,3 +47,4 @@ END $$;
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM assistant_reader;
 GRANT SELECT (order_id, item, status, order_date, delivered_on) ON orders TO assistant_reader;
 GRANT SELECT ON passages TO assistant_reader;
+GRANT INSERT ON traces TO assistant_reader;      -- it can add a trace, but not read or change one
