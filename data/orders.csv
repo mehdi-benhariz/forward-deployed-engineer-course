@@ -1,0 +1,54 @@
+order_id,order_date,customer,email,item,quantity,total_gbp,status,delivered_date
+1010,03/03/2026,Femi Ade,femi.ade@example.com,Cove side table,2,240.00,Delivered,08/03/2026
+1011,4 Mar 26,Ben Osei,ben.osei@example.com,Harbor bookcase,1,310.00,Delivered,17 Mar 26
+1012,2026-03-04,Hugo Reyes,hugo.reyes@example.com,Tide desk,1,360.00,Delivered,2026-03-13
+1013,06/03/2026,Sam Okoro,sam.okoro@example.com,Tide desk,1,360.00,Delivered,17/03/2026
+1014,2026-03-07,Sam Okoro,sam.okoro@example.com,Harbor bookcase,1,310.00,Delivered,2026-03-11
+1015,2026-03-08,Priya Nair,priya.nair@example.com,Drift bed frame,1,720.00,Delivered,2026-03-15
+1016,9 Mar 26,Ben Osei,ben.osei@example.com,Fern armchair,1,420.00,Delivered,15 Mar 26
+1017,10 Mar 26,Chloe Martin,chloe.martin@example.com,Dune floor lamp,1,95.00,Delivered,19 Mar 26
+1018,11/03/2026,Amira Khan,amira.khan@example.com,Fern armchair,1,420.00,Delivered,16/03/2026
+1019,2026-03-12,Hugo Reyes,hugo.reyes@example.com,Harbor bookcase,1,310.00,Delivered,2026-03-25
+1020,13 Mar 26,Mina Rossi,mina.rossi@example.com,Tide desk,1,360.00,Delivered,21 Mar 26
+1021,13/03/2026,Jonas Weber,jonas.weber@example.com,Harbor bookcase,1,310.00,Delivered,21/03/2026
+1021,13/03/2026,Jonas Weber,jonas.weber@example.com,Harbor bookcase,1,310.00,Delivered,21/03/2026
+1022,14/03/2026,Hugo Reyes,hugo.reyes@example.com,Fern armchair,1,420.00,Delivered,18/03/2026
+1023,15 Mar 26,Owen Price,owen.price@example.com,Moss rug,1,150.00,Delivered,28 Mar 26
+1024,16 Mar 26,Sam Okoro,sam.okoro@example.com,Pine dining table,1,640.00,Delivered,23 Mar 26
+1025,2026-03-16,Owen Price,owen.price@example.com,Harbor bookcase,1,310.00,Delivered,2026-03-28
+1026,2026-03-17,Hugo Reyes,hugo.reyes@example.com,Fern armchair,1,420.00,Delivered,2026-03-21
+1027,2026-03-18,Quinn Hale,quinn.hale@example.com,Moss rug,1,150.00,Delivered,2026-03-29
+1028,19/03/2026,Chloe Martin,chloe.martin@example.com,Moss rug,2,300.00,Delivered,01/04/2026
+1029,2026-03-19,Rosa Silva,rosa.silva@example.com,Dune floor lamp,2,190.00,Delivered,2026-03-30
+1030,20 Mar 26,Priya Nair,priya.nair@example.com,Cove side table,1,120.00,Delivered,29 Mar 26
+1031,21/03/2026,Rosa Silva,rosa.silva@example.com,Dune floor lamp,1,95.00,Delivered,01/04/2026
+1032,22 Mar 26,Rosa Silva,rosa.silva@example.com,Fern armchair,1,420.00,Delivered,30 Mar 26
+1033,22/03/2026,Amira Khan,amira.khan@example.com,Tide desk,1,360.00,Delivered,01/04/2026
+1034,2026-03-23,Tara Quinn,tara.quinn@example.com,Moss rug,2,300.00,Delivered,2026-03-27
+1035,24/03/2026,Owen Price,owen.price@example.com,Cove side table,2,240.00,Delivered,29/03/2026
+1036,24/03/2026,Dev Patel,dev.patel@example.com,Dune floor lamp,2,190.00,Delivered,29/03/2026
+1036,24/03/2026,Dev Patel,dev.patel@example.com,Dune floor lamp,2,190.00,Delivered,29/03/2026
+1037,25 Mar 26,Sam Okoro,sam.okoro@example.com,Drift bed frame,1,720.00,Delivered,5 Apr 26
+1038,26 Mar 26,Grace Liu,grace.liu@example.com,Reed dining chair,1,85.00,Delivered,8 Apr 26
+1039,27/03/2026,Kira Sato,kira.sato@example.com,Moss rug,2,300.00,Delivered,07/04/2026
+1040,28 Mar 26,Grace Liu,grace.liu@example.com,Alder sofa,1,899.00,Delivered,6 Apr 26
+1041,28/03/2026,Kira Sato,kira.sato@example.com,Reed dining chair,1,85.00,Delivered,04/04/2026
+1042,03/04/2026,Amira Khan,amira.khan@example.com,Pine dining table,1,640.00,Delivered,14/04/2026
+1043,2026-04-05,Ben Osei,ben.osei@example.com,Reed dining chair,2,170.00,Delivered,2026-04-09
+1043,2026-04-05,Ben Osei,ben.osei@example.com,Reed dining chair,2,170.00,Delivered,2026-04-09
+1044,6 Apr 26,Chloe Martin,chloe.martin@example.com,Alder sofa,1,899.00,Shipped,
+1045,2026-03-31,Dev Patel,dev.patel@example.com,Reed dining chair,2,170.00,Delivered,2026-04-10
+1046,1 Apr 26,Rosa Silva,rosa.silva@example.com,Harbor bookcase,1,310.00,Delivered,7 Apr 26
+1047,2 Apr 26,Rosa Silva,rosa.silva@example.com,Cove side table,1,120.00,Delivered,6 Apr 26
+1048,3 Apr 26,Mina Rossi,mina.rossi@example.com,Harbor bookcase,1,310.00,Delivered,15 Apr 26
+1049,4 Apr 26,Noor Haddad,noor.haddad@example.com,Pine dining table,1,640.00,Delivered,14 Apr 26
+1050,2026-04-12,,,Moss rug,1,150.00,Processing,
+1051,5 Apr 26,Chloe Martin,chloe.martin@example.com,Cove side table,1,120.00,Delivered,9 Apr 26
+1052,06/04/2026,Chloe Martin,chloe.martin@example.com,Drift bed frame,1,720.00,Delivered,12/04/2026
+1053,7 Apr 26,Jonas Weber,jonas.weber@example.com,Tide desk,1,360.00,Delivered,13 Apr 26
+1054,08/04/2026,Noor Haddad,noor.haddad@example.com,Tide desk,1,360.00,Delivered,12/04/2026
+1055,16 Apr 26,Noor Haddad,noor.haddad@example.com,Fern armchair,1,420.00,Processing,
+1056,2026-04-10,Sam Okoro,sam.okoro@example.com,Drift bed frame,1,720.00,Delivered,2026-04-17
+1057,10/04/2026,Noor Haddad,noor.haddad@example.com,Fern armchair,1,420.00,Processing,
+1058,11 Apr 26,Tara Quinn,tara.quinn@example.com,Dune floor lamp,1,95.00,Processing,
+1059,11/04/2026,Amira Khan,amira.khan@example.com,Tide desk,1,360.00,Processing,
