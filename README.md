@@ -30,6 +30,10 @@ python demo.py
 
 When you see the assistant's first answer, you're ready for Lesson 1.
 
+## Exercises
+
+Lessons 1 to 10 each have an exercise, a quiz and a list of common errors. They're in lesson order, next to the branch each one uses: [`lessons/`](lessons/README.md).
+
 ## One branch per lesson
 
 `main` holds the finished project, the same code as Lesson 9. Each lesson branch holds the finished code for that lesson and builds on the one before. Lessons 2 and 10 change documents, not code, so they have no branch.
