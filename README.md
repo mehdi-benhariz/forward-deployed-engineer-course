@@ -11,6 +11,8 @@ You take one support assistant from a laptop demo to a system that is deployed, 
 You need Python 3.11 or newer, Git and, from Lesson 3, Docker.
 
 ```bash
+git clone https://github.com/mehdi-benhariz/forward-deployed-engineer-course.git
+cd forward-deployed-engineer-course
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
