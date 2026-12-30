@@ -32,11 +32,11 @@ When you see the assistant's first answer, you're ready for Lesson 1.
 
 ## One branch per lesson
 
-Each branch holds the finished code for that lesson and builds on the one before. Lessons 2 and 10 change documents, not code, so they have no branch.
+`main` holds the finished project, the same code as Lesson 9. Each lesson branch holds the finished code for that lesson and builds on the one before. Lessons 2 and 10 change documents, not code, so they have no branch.
 
 | Lesson | Branch | What changes |
 |---|---|---|
-| 0. Why your AI demo will fail at work | `main` | The starter and the demo |
+| 0. Why your AI demo will fail at work | `starter` | The starter and the demo |
 | 1. Get a thin version running today | `lesson-01` | Command line, app, data and model joined up |
 | 2. Find the real problem | none | `docs/templates/scope.md`, with a finished one in `docs/examples/` |
 | 3. Tame messy data | `lesson-03` | Clean orders in Postgres |
@@ -50,7 +50,7 @@ Each branch holds the finished code for that lesson and builds on the one before
 
 ```bash
 git switch lesson-01                      # see the finished lesson
-git diff main lesson-01                   # see only what changed
+git diff starter lesson-01                # see only what changed
 ```
 
 From Lesson 3 on, run `docker compose up -d --wait` once, and `python -m assistant.load` each time you switch branches. The tables change between lessons.
